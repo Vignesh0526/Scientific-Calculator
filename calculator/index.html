@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scientific Calculator — Full (Themes, History, Voice, Vibe, Splash)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Splash -->
+  <div id="splash">
+    <div class="card">
+      <h1>Scientific Calculator</h1>
+      <p>Loading — calibrated & themed ✨</p>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+
+    <!-- Calculator area -->
+    <div class="calculator">
+      <div class="topbar">
+        <div class="title">Scientific Calculator</div>
+        <div class="controls">
+          <div class="theme-buttons">
+            <button class="theme-button" data-theme="" title="Default">Default</button>
+            <button class="theme-button" data-theme="theme-blue" title="Blue">Blue</button>
+            <button class="theme-button" data-theme="theme-red" title="Red">Red</button>
+            <button class="theme-button" data-theme="theme-gradient" title="Gradient">Gradient</button>
+            <button class="theme-button" data-theme="light-theme" title="Light">Light</button>
+          </div>
+        </div>
+      </div>
+
+      <input id="display" placeholder="0" readonly />
+      <div id="subdisplay" class="small">Ready</div>
+
+      <div class="keys" id="keys">
+        <!-- Row 1 - scientific -->
+        <button class="key op" data-key="sin(">sin</button>
+        <button class="key op" data-key="cos(">cos</button>
+        <button class="key op" data-key="tan(">tan</button>
+        <button class="key op" data-key="log(">log</button>
+        <button class="key op" data-key="sqrt(">√</button>
+        <button class="key op" data-key="pi">π</button>
+
+        <!-- Row 2 -->
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key" data-key="%">%</button>
+        <button class="key" id="ac">AC</button>
+        <button class="key" id="del">DEL</button>
+
+        <!-- Numbers and ops -->
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key op" data-key="/">÷</button>
+        <button class="key" data-key="*">x</button>
+        <button class="key" data-key="+">+</button>
+
+        <button class="key" data-key="1">1</button>
+        <button class="key op" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key" data-key="(">(</button>
+        <button class="key" data-key=")">)</button>
+        <button class="key op" data-key="-">−</button>
+
+        <button class="key wide" data-key="0">0</button>
+        <button class="key" data-key=".">.</button>
+        <button class="key op" data-key="^">^</button>
+        <button class="key accent" id="equals">=</button>
+
+      </div>
+
+    </div>
+
+    <!-- Right panel: history + extras -->
+    <div class="panel">
+      <h3>History & Extras</h3>
+      <div class="row" style="margin-bottom:10px;">
+        <div class="toggles">
+          <label class="small">Voice</label>
+          <button class="btn-ghost" id="voiceBtn">Start</button>
+          <label class="small" style="margin-left:8px">Vibrate</label>
+          <button class="btn-ghost" id="vibeBtn">On</button>
+        </div>
+        <div>
+          <button class="btn-ghost" id="clearHistory">Clear</button>
+        </div>
+      </div>
+
+      <div class="history" id="history"></div>
+
+      <div style="margin-top:12px; display:flex; justify-content:space-between; gap:8px; align-items:center">
+        <div class="chip small">Stored in localStorage</div>
+        <div class="small">Tip: long-press history to re-use</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

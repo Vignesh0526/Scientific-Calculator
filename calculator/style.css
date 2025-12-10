@@ -1,0 +1,127 @@
+
+    /* ===== Variables (themes) ===== */
+    :root{
+      --bg: #0f1720; /* page background */
+      --panel: #11151a; /* calculator panel */
+      --soft: #1f2933;  /* button bg */
+      --accent: #00bfa5; /* primary */
+      --text: #e6eef6;
+      --muted: #9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+      --glass-strong: rgba(255,255,255,0.06);
+    }
+
+    /* Blue theme */
+    .theme-blue{
+      --bg: linear-gradient(180deg,#071233,#07203a);
+      --panel: rgba(8,20,43,0.85);
+      --soft: rgba(14,44,77,0.85);
+      --accent: #2196f3;
+      --text: #eaf6ff;
+      --muted: #9fbfe6;
+    }
+
+    /* Red theme */
+    .theme-red{
+      --bg: linear-gradient(180deg,#2a0b07,#220a05);
+      --panel: rgba(38,10,8,0.9);
+      --soft: rgba(65,12,10,0.85);
+      --accent: #ff7043;
+      --text: #fff0ea;
+      --muted: #e7b5aa;
+    }
+
+    /* Gradient theme */
+    .theme-gradient{
+      --bg: linear-gradient(135deg,#8e2de2,#4a00e0);
+      --panel: rgba(255,255,255,0.04);
+      --soft: rgba(255,255,255,0.05);
+      --accent: linear-gradient(90deg,#ffd200,#ff7a18);
+      --text: #fffdf8;
+      --muted: #ffe9b6;
+    }
+
+    /* Light theme toggle (optional) */
+    .light-theme{
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --soft: #f1f5f9;
+      --accent: #ff9800;
+      --text: #0b1220;
+      --muted: #5b6b77;
+      --glass: rgba(0,0,0,0.02);
+      --glass-strong: rgba(0,0,0,0.04);
+    }
+
+    /* ===== Page ===== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; padding:24px; font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; color:var(--text);
+      background:var(--bg); display:flex; align-items:center; justify-content:center; transition:background .35s ease,color .25s ease;
+    }
+
+    /* Splash screen */
+    #splash{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bg); z-index:9999; transition:opacity .6s ease;}
+    #splash .card{background:var(--panel); padding:20px 28px; border-radius:14px; box-shadow:0 8px 30px rgba(0,0,0,0.5); text-align:center;}
+    #splash h1{margin:0 0 6px; font-size:20px; letter-spacing:0.4px}
+    #splash p{margin:0; color:var(--muted)}
+
+    /* App container */
+    .app{width:100%; max-width:980px; display:grid; grid-template-columns: 1fr 360px; gap:20px; align-items:start}
+    @media(max-width:920px){.app{grid-template-columns:1fr; max-width:420px}}
+
+    /* Left - calculator */
+    .calculator{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px; border-radius:14px; box-shadow:0 6px 30px rgba(0,0,0,0.45);
+      border:1px solid var(--glass-strong);
+    }
+
+    .topbar{display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:12px}
+    .title{font-weight:600}
+    .controls{display:flex; gap:8px; align-items:center}
+
+    .theme-buttons{display:flex; gap:8px}
+    .theme-button{border-radius:8px; padding:8px 10px; border:1px solid var(--glass); cursor:pointer; background:var(--soft); color:var(--text); font-size:13px}
+
+    .options{display:flex; gap:8px; align-items:center}
+
+    /* Display */
+    #display{width:100%; height:68px; background:transparent; color:var(--text); font-size:26px; text-align:right; padding:12px 14px; border-radius:10px; border:1px solid var(--glass); margin-bottom:12px}
+    #subdisplay{font-size:12px; color:var(--muted); text-align:right; margin-top:6px; min-height:18px}
+
+    /* Buttons grid */
+    .keys{display:grid; grid-template-columns:repeat(6,1fr); gap:10px}
+    @media(max-width:560px){.keys{grid-template-columns:repeat(4,1fr)}}
+
+    button.key{padding:14px; border-radius:10px; border:1px solid var(--glass); background:var(--soft); color:var(--text); font-size:16px; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease}
+    button.key:active{transform:translateY(2px) scale(.995)}
+    button.key:hover{box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+
+    .op{background:linear-gradient(0deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .accent{background:var(--accent); color:#fff; border:none}
+    .wide{grid-column:span 2}
+
+    /* Right - history & extras */
+    .panel{background:var(--panel); padding:14px; border-radius:12px; border:1px solid var(--glass-strong);}
+    .panel h3{margin:0 0 10px}
+    .history{max-height:420px; overflow:auto; display:flex; flex-direction:column; gap:8px}
+    .history-item{padding:10px; border-radius:8px; background:var(--glass); display:flex; justify-content:space-between; gap:8px; align-items:center}
+    .history-item code{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; color:var(--text); font-size:14px}
+    .small{font-size:13px; color:var(--muted)}
+
+    .panel .row{display:flex; justify-content:space-between; gap:8px; align-items:center}
+    .toggles{display:flex; gap:8px; align-items:center}
+
+    /* Tiny helpers */
+    .chip{padding:6px 8px;border-radius:8px;background:var(--soft);font-size:13px}
+    .btn-ghost{background:transparent;border:1px solid var(--glass);padding:8px 10px;border-radius:8px;color:var(--text);cursor:pointer}
+
+    /* animation for splash fade */
+    .hidden{opacity:0; pointer-events:none}
+
+    /* subtle button animation on enter */
+    .key{transform:translateY(0);}
+
+ 
